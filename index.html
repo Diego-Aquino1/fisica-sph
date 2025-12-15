@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Simulador de Fluidos SPH 2D - Mejorado</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="wrapper">
+      <canvas id="canvas"></canvas>
+      <p id="fps"></p>
+      <p id="message"></p>
+      
+      <div class="control-panel">
+        <h3>🎛️ Controles</h3>
+        <div class="control-group">
+          <label for="particleview">
+            <input type="checkbox" id="particleview">
+            Ver Partículas
+          </label>
+        </div>
+        
+        <div class="control-group">
+          <label for="gravity">
+            Gravedad: <span id="gravity-value">-10</span>
+            <input type="range" id="gravity" min="-20" max="0" value="-10" step="0.5">
+          </label>
+        </div>
+        
+        <div class="control-group">
+          <label for="viscosity">
+            Viscosidad: <span id="viscosity-value">0.1</span>
+            <input type="range" id="viscosity" min="0" max="0.5" value="0.1" step="0.01">
+          </label>
+        </div>
+        
+        <div class="control-group">
+          <label for="tension">
+            Tensión Superficial: <span id="tension-value">2</span>
+            <input type="range" id="tension" min="0" max="10" value="2" step="0.5">
+          </label>
+        </div>
+        
+        <div class="control-group">
+          <label for="speed">
+            Velocidad Simulación: <span id="speed-value">8</span>
+            <input type="range" id="speed" min="1" max="16" value="8" step="1">
+          </label>
+        </div>
+        
+        <button id="reset-btn" class="reset-button">🔄 Reiniciar</button>
+      </div>
+      
+      <div class="info-panel">
+        <h3>ℹ️ Información</h3>
+        <p id="particle-count">Partículas: --</p>
+        <p id="instructions">Mueve el mouse para interactuar con el fluido</p>
+      </div>
+    </div>
+
+    <script src="./scripts/main.js" type="module" defer></script>
+  </body>
+</html>

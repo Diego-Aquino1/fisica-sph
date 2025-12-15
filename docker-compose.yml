@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  webgl-sph:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: webgl-sph2d
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    volumes:
+      # Opcional: montar como volumen para desarrollo
+      # - .:/usr/share/nginx/html:ro
+    networks:
+      - sph-network
+
+networks:
+  sph-network:
+    driver: bridge

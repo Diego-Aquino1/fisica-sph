@@ -1,0 +1,24 @@
+# Archivos de Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentación
+*.md
+!README.md
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Archivos de desarrollo
+.vscode
+.idea

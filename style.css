@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+#canvas {
+    position: absolute;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+    z-index: 1;
+    top: 0;
+    left: 0;
+}
+
+#message {
+    position: absolute;
+    margin-top: 40px;
+    margin-left: 12px;
+    font-size: 100%;
+    color:black;
+    z-index: 10;
+}
+
+
+@media (min-aspect-ratio: 1/1) {
+    #fps {
+        position: absolute;
+        margin-top: 8px;
+        margin-left: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #4fc3f7;
+        text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        opacity: 0.95;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 6px 12px;
+        border-radius: 8px;
+    }
+    
+    .control-panel {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 280px;
+        padding: 16px;
+        background: linear-gradient(135deg, rgba(30, 60, 114, 0.95) 0%, rgba(42, 82, 152, 0.95) 100%);
+        color: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        z-index: 10;
+        backdrop-filter: blur(10px);
+    }
+    
+    .control-panel h3 {
+        margin: 0 0 12px 0;
+        font-size: 18px;
+        text-align: center;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 8px;
+    }
+    
+    .control-group {
+        margin: 12px 0;
+    }
+    
+    .control-group label {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+    
+    .control-group input[type=range] {
+        width: 100%;
+        margin: 8px 0;
+        cursor: pointer;
+    }
+    
+    .control-group input[type=checkbox] {
+        transform: scale(1.3);
+        margin-right: 8px;
+        cursor: pointer;
+    }
+    
+    .control-group span {
+        font-weight: bold;
+        color: #4fc3f7;
+    }
+    
+    .reset-button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 12px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .reset-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .reset-button:active {
+        transform: translateY(0);
+    }
+    
+    .info-panel {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        width: 250px;
+        padding: 12px;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        border-radius: 8px;
+        font-size: 12px;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+    }
+    
+    .info-panel h3 {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        color: #4fc3f7;
+    }
+    
+    .info-panel p {
+        margin: 4px 0;
+        font-size: 11px;
+    }
+}
+
+@media (max-aspect-ratio: 1/1) {
+    #fps {
+        position: absolute;
+        margin-top: 1%;
+        margin-left: 1%;
+        font-size: 120%;
+        font-weight: bold;
+        color: #4fc3f7;
+        text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        opacity: 0.95;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+    
+    .control-panel {
+        position: absolute;
+        top: 1%;
+        right: 1%;
+        width: 40%;
+        max-width: 300px;
+        padding: 12px;
+        background: linear-gradient(135deg, rgba(30, 60, 114, 0.95) 0%, rgba(42, 82, 152, 0.95) 100%);
+        color: white;
+        border-radius: 10px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        z-index: 10;
+        font-size: 90%;
+    }
+    
+    .control-panel h3 {
+        font-size: 110%;
+        margin-bottom: 8px;
+    }
+    
+    .control-group {
+        margin: 8px 0;
+    }
+    
+    .control-group label {
+        font-size: 85%;
+    }
+    
+    .control-group input[type=range] {
+        width: 100%;
+    }
+    
+    .control-group input[type=checkbox] {
+        transform: scale(1.5);
+        margin-right: 6px;
+    }
+    
+    .info-panel {
+        position: absolute;
+        bottom: 1%;
+        left: 1%;
+        width: 35%;
+        max-width: 200px;
+        padding: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        border-radius: 8px;
+        font-size: 80%;
+        z-index: 10;
+    }
+}
